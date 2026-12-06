@@ -4,7 +4,7 @@ view-if: year = 1932 and (month = 4 or month = 5) and presidential_election_seen
 frequency: 1000
 max-visits: 1
 new-page: true
-on-arrival: braun_campaign = 0; hitler_support_hindenburg = 0; presidential_election_seen = 1; nsdap_candidate = "Hitler" if hitler_deported == 0 else nsdap_candidate = "Göring";
+on-arrival: otto_campaign = 0; hitler_support_hindenburg = 0; presidential_election_seen = 1; nsdap_candidate = "Hitler" if hitler_deported == 0 else nsdap_candidate = "Göring";
 tags: event
 go-to: election_algorithm
 set-jump: pres_election
@@ -23,7 +23,7 @@ Many are calling for us to support the incumbent Hindenburg, despite his well-kn
 [? if kpd_relation >= 50 : Another strange possibilty is an united front with the Communists, either to support Thälmann or our own candidate. ?]
 
 
-- @support_braun: Run Otto Braun of the SPD.
+- @support_ernst: Run Otto Braun of the SPD.
 - @support_otto: Support Otto Braun of the SPD.
 
 @support_hindenburg
@@ -33,16 +33,10 @@ Despite his known reactionary nature, Hindenburg has at least been keeping the N
 
 - @final_election: The final vote...
 
-@support_braun
-subtitle: This will cost us 2 resources.
-choose-if: resources >= 2
-unavailable-subtitle: Not enough resources.
-on-arrival: resources -= 2; braun_campaign = 1
-go-to: braun_campaign
+@support_ernst
+The expected choice...
 
-It takes effort to run a somewhat unexpected campaign. First, Braun has to be convinced to run. He himself had supported voting for Hindenburg, and it takes a good deal of prodding to convince him of his destiny.
-
-The miniscule remnants of the Democratic Party (now called the German State Party) will likely support us. Who else will? Can we convince the Center to support Braun? What about the Communists?
+- @final_election: The final vote...
 
 
 @support_otto
@@ -52,17 +46,16 @@ unavailable-subtitle: [? if spd_relation < 50 : We do not have good enough relat
 Supporting Braun is rather unpopular in our party, even if the Social Democrats accept our support. Are we sure?
 
 - @support_otto_2: Yes, we will support Braun, despite the dissent against it.
-- @support_braun: Support Braun instead.
+- @support_ernst: Support Thälmann instead.
 - @support_hindenburg: Support Hindenburg instead.
 
 @support_otto_2
 on-arrival: kpd_support_braun = 1; marxist_leninist_dissent += 5; left_opposition_strength += 5; spd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15; ddp_relation -= 10
+go-to: otto_campaign
 
 Fine. We have thrown our support to Otto Braun of the SPD.
 
-- @final_election: The final vote...
-
-@braun_campaign
+@otto_campaign
 
 - @convince_z: Convince the Center Party.
 - @convince_kpd: Convince the Communists.
@@ -88,7 +81,7 @@ max-visits: 1
 We remind the Center leaders of Hindenburg's anti-Catholicism, and try to convince them that Hindenburg's path will eventually lead to Hitler. We also remind them of the successes they've had as part of the Weimar coalition in Prussia with Otto Braun, and our support for the Center candidate Wilhelm Marx in the 1925 presidential election.
 
 @z_success
-go-to: braun_campaign
+go-to: otto_campaign
 
 The Center are convinced! They will be part of the Braun coalition.
 
@@ -97,51 +90,21 @@ The Center are convinced! They will be part of the Braun coalition.
 The Center are not satisfied with our arguments, but they are open to being convinced. They are willing to run a joint campaign if we front the resources.
 
 - @pay_z: Give them the resources they need.
-- @braun_campaign: Forget about the Center.
+- @otto_campaign: Forget about the Center.
 
 @pay_z
 choose-if: resources >= 3
 subtitle: -3 resources
 unavailable-subtitle: Not enough resources (need 3)
 on-arrival: resources -= 3; z_support_braun = 1
-go-to: braun_campaign
+go-to: otto_campaign
 
 With our resources, the Center are convinced to support Braun over Hindenburg.
 
 @z_failed
-go-to: braun_campaign
+go-to: otto_campaign
 
 Unfortunately, we fail to turn them away from Hindenburg.
-
-@convince_kpd
-choose-if: spd_votes >= kpd_votes
-unavailable-subtitle: The KPD knows that they are more popular than us; they do not see a reason to support our candidate.
-max-visits: 1
-
-The KPD is supporting their own candidate, Ernst Thälmann. [? if kpd_relation >= 50 : However, they are willing to be convinced to drop their campaign and support Braun; how do we convince them? ?][? if kpd_relation < 50 or kpd_party_leader != "Conciliators" : They do not seem willing to be convinced. ?]
-
-- @kpd_resources: Use our resources.
-- @kpd_relations: Use our good relations.
-- @braun_campaign: Forget about the KPD.
-
-@kpd_resources
-view-if: kpd_relation >= 50 and not historical_mode
-choose-if: resources >= 3
-subtitle: -3 resources
-unavailable-subtitle: Not enough resources (need 3).
-on-arrival: resources -= 3; kpd_support_braun = 1
-go-to: braun_campaign
-
-The KPD now endorses Braun in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters.
-
-@kpd_relations
-view-if: kpd_relation >= 60 or (kpd_party_leader == "Conciliators" and kpd_relation >= 45)
-unavailable-subtitle: Our relations are not good enough.
-on-arrival: kpd_support_braun = 1
-go-to: braun_campaign
-
-The KPD now endorses Braun in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters.
-
 
 
 @convince_liberals
@@ -152,13 +115,13 @@ The liberal vote ([+ ddp_name +] and DVP) has been falling over time, so they wi
 
 @convince_liberals_success
 on-arrival: dvp_support_braun = 1
-go-to: braun_campaign
+go-to: otto_campaign
 
 Thanks to our good relations, the DVP has promised to support Braun in the election.
 
 @convince_liberals_fail
 on-arrival: dvp_support_braun = 0
-go-to: braun_campaign
+go-to: otto_campaign
 
 We failed to convince the DVP to support Braun.
 
@@ -182,7 +145,7 @@ Q.hitler_votes += Q.nsdap_normalized;
 Q.hindenburg_votes += Q.other_normalized;
 Q.hindenburg_votes += Q.dnvp_normalized;
 
-if (Q.braun_campaign) {
+if (Q.otto_campaign) {
     Q.braun_votes += Q.spd_normalized;
     Q.braun_votes += Q.ddp_normalized;
     if (Q.z_support_braun && Q.z_support_braun == 1) {
@@ -269,7 +232,7 @@ Hindenburg - [+ hindenburg_votes_disp +]%
 
 [? if kpd_support_braun == 0 : Thälmann - [+ thalmann_votes_disp +]% ?]
 
-[? if braun_campaign > 0 : Braun - [+ braun_votes_disp +]% ?]
+[? if otto_campaign > 0 : Braun - [+ braun_votes_disp +]% ?]
 
 @no_majority_round1
 on-arrival: hitler_support_hindenburg = 1 if (braun_plurality or thalmann_plurality)
@@ -290,7 +253,7 @@ There is no majority in this round. In the second round, any candidate who wins 
 
 
 @round2_convince_z
-view-if: braun_campaign > 0 and z_support_braun != 1 
+view-if: otto_campaign > 0 and z_support_braun != 1 
 choose-if: spd_votes >= z_votes
 unavailable-subtitle: The Center knows that they are more popular than us; they do not see a reason to support our candidate.
 on-arrival: {!
@@ -344,40 +307,7 @@ With our resources, the Center are convinced to support Braun over Hindenburg.
 @r2_z_failed
 go-to: round2_menu
 
-Unfortunately, we fail to turn them away from Hindenburg. [? if hindenburg_votes > braun_votes : Given that Hindenburg received more votes than Braun, they believe that we should turn to Hindenburg, not the other way around. ?]
-
-
-
-
-@round2_convince_kpd
-choose-if: spd_votes >= kpd_votes
-unavailable-subtitle: The KPD knows that they are more popular than us; they do not see a reason to support our candidate.
-view-if: braun_campaign > 0 and kpd_support_braun == 0 
-max-visits: 1
-
-The KPD is committed to supporting Ernst Thälmann. [? if kpd_relation >= 45 : However, the Nazi-Hindenburg coalition worries them enough that they are willing to be convinced to drop their campaign and support Braun. ?][? if kpd_relation < 45 : They do not seem willing to be convinced. ?]
-
-- @r2_kpd_resources: Use our resources.
-- @r2_kpd_relations: Use our good relations.
-- @round2_menu: Forget about the KPD.
-
-@r2_kpd_resources
-view-if: kpd_relation >= 45 and not historical_mode
-choose-if: resources >= 3
-subtitle: -3 resources
-unavailable-subtitle: Not enough resources (need 3).
-on-arrival: resources -= 3; kpd_support_braun = 1
-go-to: round2_menu
-
-The KPD now endorses Braun in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters.
-
-@r2_kpd_relations
-view-if: kpd_relation >= 60 or (kpd_party_leader == "Conciliators" and kpd_relation >= 45)
-unavailable-subtitle: Our relations are not good enough.
-on-arrival: kpd_support_braun = 1
-go-to: round2_menu
-
-The KPD now endorses Braun in the presidential election! We ask them to keep their support low-key, so as to not alienate the bourgeois voters. 
+Unfortunately, we fail to turn them away from Hindenburg. [? if hindenburg_votes > braun_votes : Given that Hindenburg received more votes than Braun, they believe that we should turn to Hindenburg, not the other way around. ?] 
 
 @round2_thalmann
 view-if: spd_support_thalmann == 0 and kpd_support_braun == 0
@@ -391,7 +321,7 @@ Supporting Thälmann is rather unpopular in our party, even if the Communists ac
 - @round2_menu: Never mind.
 
 @round2_thalmann_2
-on-arrival: braun_campaign = 0; spd_support_thalmann = 1; reformist_dissent += 15; center_dissent += 10; labor_dissent += 5; neorevisionist_dissent += 10; catholics_spd -= 5; workers_spd -= 3; kpd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15
+on-arrival: otto_campaign = 0; spd_support_thalmann = 1; reformist_dissent += 15; center_dissent += 10; labor_dissent += 5; neorevisionist_dissent += 10; catholics_spd -= 5; workers_spd -= 3; kpd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15
 on-departure: z_support_braun = 0; kpd_support_braun = 0;
 
 Fine. We have thrown our support to Chairman Thälmann of the KPD.
@@ -401,8 +331,8 @@ Fine. We have thrown our support to Chairman Thälmann of the KPD.
 - @round2_vote: Let the second round voting begin.
 
 @round2_hindenburg
-view-if: braun_campaign > 0 or spd_support_thalmann > 0
-on-arrival: braun_campaign = 0; spd_support_thalmann = 0
+view-if: otto_campaign > 0 or spd_support_thalmann > 0
+on-arrival: otto_campaign = 0; spd_support_thalmann = 0
 
 We have switched our support to Hindenburg.
 
