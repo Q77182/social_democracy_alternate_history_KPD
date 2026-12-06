@@ -59,7 +59,6 @@ Fine. We have thrown our support to Otto Braun of the SPD.
 @otto_campaign
 
 - @convince_z: Convince the Center Party.
-- @convince_kpd: Convince the Communists.
 - @convince_liberals: Convince the remaining liberals, wherever they are.
 - @final_election: The final vote...
 
@@ -247,7 +246,6 @@ There is no majority in this round. In the second round, any candidate who wins 
 @round2_menu
 
 - @round2_convince_z: Convince the Center to switch their support to us.
-- @round2_convince_kpd: Convince the KPD to switch their support to us. 
 - @round2_hindenburg: Switch our support to Hindenburg.
 - @round2_thalmann: Switch our support to Thälmann of the KPD.
 - @round2_vote: Let the second round voting begin.
