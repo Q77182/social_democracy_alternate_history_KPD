@@ -12,26 +12,19 @@ face-image: img/hindenburg_election.jpg
 
 @pres_election
 
-The presidential election is coming up soon. [? if spd_in_government = 0 : While the position of Chancellor is typically more important, recent governments have depended on the president's emergency decree powers, making the office vital. ?] [? if hitler_deported==0 : The Nazis will run Hitler, while the KPD will run Thälmann. A victory for Hitler would mean the end of parliamentary democracy, and the beginning of an era of unspeakable horrors. ?][? if hitler_deported==1 : Since Hitler has been deported, the Nazis will run Hermann Göring in his stead. He is widely seen as a proxy for Hitler, who, despite his legal persecution, retains a popular base who wishes to see him returned to Germany. Meanwhile, the KPD will run Ernst Thälmann. ?]
-[? if sapd_formed: The SAPD, our former leftists, are supporting Thälmann of the KPD, and will likely share an endorsement with the Communists. ?]
+The presidential election is coming up soon. [? if spd_in_government = 0 : While the position of Chancellor is typically more important, recent governments have depended on the president's emergency decree powers, making the office vital. ?] [? if hitler_deported==0 : The Nazis will run Hitler, while we will run Thälmann. A victory for Hitler would mean the end of parliamentary democracy, and the beginning of an era of unspeakable horrors. ?][? if hitler_deported==1 : Since Hitler has been deported, the Nazis will run Hermann Göring in his stead. He is widely seen as a proxy for Hitler, who, despite his legal persecution, retains a popular base who wishes to see him returned to Germany. Meanwhile, we will run Ernst Thälmann. ?]
+[? if sapd_formed: The SAPD, former SPD leftists, are supporting Thälmann. ?]
 
 # if hitler is deported, who would nsdap run? Duesterberg? or Goering?a
 # Goering runs, essentially as a proxy for Hitler, who is now stateless.
 
-Many are calling for us to support the incumbent Hindenburg, despite his well-known reactionary tendencies. Is he truly the best bulwark against Hitler's ascension? On the other hand, many in our party are calling for Otto Braun to run again, but he is reluctant.
+While we do not trust bourgeois democracy, it certainly won't hurt to run a candidate.
 
-[? if kpd_relation >= 50 : Another strange possibilty is an united front with the Communists, either to support Thälmann or our own candidate. ?]
+[? if kpd_relation >= 50 : Another strange possibilty is an united front with the Social Democrats, either to support Otto Braun or our own candidate. ?]
 
 
-- @support_ernst: Run Otto Braun of the SPD.
+- @support_ernst: Run Ernst Thälmann.
 - @support_otto: Support Otto Braun of the SPD.
-
-@support_hindenburg
-subtitle: This is the default option.
-
-Despite his known reactionary nature, Hindenburg has at least been keeping the Nazis at bay. Thus, we must support him.
-
-- @final_election: The final vote...
 
 @support_ernst
 
@@ -41,14 +34,13 @@ The expected choice...
 
 
 @support_otto
-choose-if: spd_relation >= 50 and (conciliator_strength + right_opposition_strength) < (marxist_leninist_strength + left_opposition_strength)
-unavailable-subtitle: [? if spd_relation < 50 : We do not have good enough relations with the Social Democrats, so they are not even willing to accept our support. ?] [? if (conciliator_strength + right_opposition_strength) < (marxist_leninist_strength + left_opposition_strength) : The Marxist Leninists faction is able to dissuade the party from supporting this arrangement. ?]
+choose-if: spd_relation >= 50 and ((conciliator_strength + right_opposition_strength) < (marxist_leninist_strength + left_opposition_strength))
+unavailable-subtitle: [? if spd_relation < 50 : We do not have good enough relations with the Social Democrats, so they are not even willing to accept our support. ?] [? if ((conciliator_strength + right_opposition_strength) < (marxist_leninist_strength + left_opposition_strength)) : The Marxist Leninist faction is able to dissuade the party from supporting this arrangement. ?]
 
 Supporting Braun is rather unpopular in our party, even if the Social Democrats accept our support. Are we sure?
 
-- @support_otto_2: Yes, we will support Braun, despite the dissent against it.
+- @support_otto_2: Yes, we will support Braun, despite the party's pleas against it.
 - @support_ernst: Support Thälmann instead.
-- @support_hindenburg: Support Hindenburg instead.
 
 @support_otto_2
 on-arrival: kpd_support_braun = 1; marxist_leninist_dissent += 5; left_opposition_strength += 5; spd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15; ddp_relation -= 10
