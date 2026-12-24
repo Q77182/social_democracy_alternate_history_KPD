@@ -18,7 +18,7 @@ The presidential election is coming up soon. [? if spd_in_government = 0 : While
 # if hitler is deported, who would nsdap run? Duesterberg? or Goering?a
 # Goering runs, essentially as a proxy for Hitler, who is now stateless.
 
-While we do not trust bourgeois democracy, it certainly won't hurt to run a candidate.
+While we do not trust bourgeois democracy, it won't hurt to run a candidate.
 
 [? if kpd_relation >= 50 : Another strange possibilty is an united front with the Social Democrats, either to support Otto Braun or our own candidate. ?]
 
@@ -41,7 +41,7 @@ Supporting Braun is rather unpopular in our party, even if the Social Democrats 
 - @support_ernst: Support Thälmann instead.
 
 @support_otto_2
-on-arrival: kpd_support_braun = 1; marxist_leninist_dissent += 5; left_opposition_strength += 5; spd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15; ddp_relation -= 10
+on-arrival: kpd_support_braun = 1; otto_campaign = 1 ; marxist_leninist_dissent += 5; left_opposition_strength += 5; spd_relation += 10; communist_coalition += 2; z_relation -= 15; dvp_relation -= 15; ddp_relation -= 10
 go-to: otto_campaign
 
 Fine. We have thrown our support to Otto Braun of the SPD.
@@ -54,15 +54,13 @@ Fine. We have thrown our support to Otto Braun of the SPD.
 
 @convince_z
 choose-if: spd_votes >= z_votes
-unavailable-subtitle: The Center knows that they are more popular than us; they do not see a reason to support our candidate.
+unavailable-subtitle: The Center knows that they are more popular than the SPD; they do not see a reason to support our candidate.
 on-arrival: {!
 Q.z_support_braun = 0;
-if (Q.z_relation >= 55 || (Q.z_relation > 35 && Q.z_party_leader == "Joos")) {
+if (in_weimar_coalition == 1 || in_grand_coalition == 1 || in_popular_front == 1) {
     Q.z_support_braun = 1;
-} else if (Q.z_relation <= 35) {
-    Q.z_support_braun = 0;
 } else {
-    Q.z_support_braun = 2;
+    Q.z_support_braun = 0;
 }
 !}
 go-to: z_failed if z_support_braun = 0 or (z_support_braun == 2 and historical_mode); z_success if z_support_braun = 1; z_partial if z_support_braun = 2 and not historical_mode
@@ -99,7 +97,7 @@ Unfortunately, we fail to turn them away from Hindenburg.
 
 @convince_liberals
 max-visits: 1
-go-to: convince_liberals_success if dvp_relation >= 50; convince_liberals_fail if dvp_relation < 50
+go-to: convince_liberals_success if in_grand_coalition == 1; convince_liberals_fail if in_grand_coalition == 0
 
 The liberal vote ([+ ddp_name +] and DVP) has been falling over time, so they will probably be of minimal help to us. For what it's worth, the [+ ddp_name +] is already willing to support Braun.
 
@@ -107,13 +105,13 @@ The liberal vote ([+ ddp_name +] and DVP) has been falling over time, so they wi
 on-arrival: dvp_support_braun = 1
 go-to: otto_campaign
 
-Thanks to our good relations, the DVP has promised to support Braun in the election.
+Cooperation on a federal level has made Braun a palatable choice for the DVP.
 
 @convince_liberals_fail
 on-arrival: dvp_support_braun = 0
 go-to: otto_campaign
 
-We failed to convince the DVP to support Braun.
+Expectedly, the DVP refuses to work with even the most lukewarm of "socialists".
 
 
 
