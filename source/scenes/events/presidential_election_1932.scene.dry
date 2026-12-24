@@ -320,9 +320,6 @@ Fine. We have thrown our support to Chairman Thälmann of the KPD.
 
 - @round2_vote: Let the second round voting begin.
 
-
-- @round2_vote: Let the second round voting begin.
-
 @round2_vote
 go-to: election_algorithm
 set-jump: post_election
