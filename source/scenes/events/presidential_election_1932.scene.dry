@@ -236,7 +236,7 @@ There is no majority in this round. In the second round, any candidate who wins 
 @round2_menu
 
 - @round2_convince_z: Convince the Center to switch their support to us.
-- @round2_thalmann: Switch our support to Thälmann of the KPD.
+- @round2_otto: Switch our support to Thälmann of the KPD.
 - @round2_vote: Let the second round voting begin.
 
 
@@ -306,7 +306,7 @@ max-visits: 1
 
 Supporting Braun is rather unpopular in our party, even if the Social Democrats accept our support. Are we sure?
 
-- @round2_thalmann_2: Yes, we will support Braun, despite the pleas against it.
+- @round2_otto_2: Yes, we will support Braun, despite the pleas against it.
 - @round2_menu: Never mind.
 
 @round2_otto_2
