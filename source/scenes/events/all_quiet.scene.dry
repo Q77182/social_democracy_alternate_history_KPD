@@ -23,14 +23,14 @@ While the film is allowed, showings are marred by violence. Showings of the film
 
 
 @allow_protect
-choose-if: 0.1*(sh_militancy*sh_strength + sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength and 0.15*(sh_militancy*sh_strength + sa_militancy*sa_strength) => prussian_police_loyalty*prussian_police_strength
+choose-if: 0.1*(sh_militancy*sh_strength+sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength and 0.15*(sh_militancy*sh_strength+sa_militancy*sa_strength) => prussian_police_loyalty*prussian_police_strength
 unavailable-subtitle: The police are not willing to protect the film.
 on-arrival: nationalism -= 4; pro_republic += 4*(1-dissent); strife += 1
 
 Under the protection of the police, the people are allowed to watch the film in peace. Nazi disturbances are kept to a minimum.
 
 @everyone
-choose-if: 0.15*(sh_militancy*sh_strength + sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength
+choose-if: 0.15*(sh_militancy*sh_strength+sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength
 unavailable-subtitle: The police are unable to guarantee the safety of all the attendees.
 on-arrival: nationalism -= 5; pro_republic += 5*(1-dissent); workers_nsdap -= 3; unemployed_nsdap -= 3; new_middle_nsdap -= 3
 
