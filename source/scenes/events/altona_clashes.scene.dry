@@ -9,27 +9,28 @@ max-visits: 1
 
 The Nazi SA is planning a march through Altona, a working-class neighborhood of Hamburg known for its high working-class population. Altona is a Communist stronghold, and the planned march will almost certainly lead to violent conflict.
 
-- @ban_march: Ban the march before it starts.
-- @allow_police: Allow the march, with a heavy police presence.
-- @allow_no_police: Allow the march without a police presence.
+- @ban_march: The SPD bans the march.
+- @allow_police: The march is allowed with a heavy police presence.
+- @allow_no_police: march is allowed without a police presence.
+- @rfb_involved: Bring in the RFB!
 
 @ban_march
 choose-if: judicial_reform >= 2
 unavailable-subtitle: The judiciary would not allow us to ban the protest, because of free speech.
 on-arrival: sa_strength -= 10
 
-We have banned the planned protest. The Nazis appeal the ban in the courts in the name of freedom of speech. Thankfully, the judiciary agrees with us that the Nazis' argument is specious.
+The SPD has banned the planned protest. The Nazis appeal the ban in the courts in the name of freedom of speech. Thankfully, the judiciary agrees with us that the Nazis' argument is specious.
 
 
 @allow_police
-go-to: allow_police_violence if prussian_police_loyalty <= 0.75; allow_police_no_violence if prussian_police_loyalty > 0.75 
+go-to: allow_police_violence if 7*sa_militancy >= (prussian_police_loyalty*prussian_police_militancy*prussian_police_strength*0.05); allow_police_no_violence if 7*sa_militancy <= (prussian_police_loyalty*prussian_police_militancy*prussian_police_strength*0.05)
 
 @allow_police_violence
-on-arrival: strife += 1; sa_strength += 50; kpd_relation -= 8; communist_coalition -= 1
+on-arrival: strife += 1; sa_strength += 50; spd_relation -= 8; communist_coalition -= 1
 
-When the march arrives in Altona, they are immediately confronted by an angry crowd of communists and socialists, who throw objects at the Nazis. The police attempt to separate the two groups, to no avail. Gunshots are heard, reportedly from rooftop snipers (whom the police believe are communists). In response, the police fire into the surrounding buildings. Dozens are killed. All turn out to be civilians, and the reported snipers are never found.
+When the march arrives in Altona, they are immediately confronted by an angry crowd of communists and socialists, who throw objects at the Nazis. The police attempt to separate the two groups, to no avail. Gunshots are heard, reportedly from rooftop snipers (whom the police believe are communists). In response, the police fire into the surrounding buildings. Dozens are killed. All turn out to be civilians, and the reported snipers are never found. We, for our part, have found no evidence of any sniper.
 
-This incident has been called "Altona Bloody Sunday" in the media. The Communists assail the incompetence of the police, who are supposedly under our command.
+This incident has been called "Altona Bloody Sunday" in the media. The incompetence of the police, who are supposedly under socialist command, have caused worsened our relations with the Social Democrats.
 
 @allow_police_no_violence
 on-arrival: sa_strength += 10
@@ -38,6 +39,26 @@ When the march arrives in Altona, they are immediately confronted by an angry cr
 
 
 @allow_no_police
-on-arrival: sa_strength += 80; rfb_strength += 50; strife += 1; kpd_relation -= 8; communist_coalition -= 1
+on-arrival: sa_strength += 80; rfb_strength += 50; strife += 1; spd_relation -= 8; communist_coalition -= 1
 
 When the march arrives in Altona, they are immediately confronted by an angry crowd of communists and socialists, who throw objects at the Nazis. Gunshots are heard, reportedly from rooftop snipers. In response, the SA engage the surrounding crowd and fire at the surrounding buildings. Dozens are killed, mostly civilians. The Nazis recruit off their dead martyrs.
+
+@rfb_involved
+subtitle: This may escalate the potential conflict, be careful.
+view-if: rfb_banned = 0
+go-to: rfb_protect if rfb_militancy*rfb_strength* > 1.25*sa_militancy*sa_strength; rfb__failed_protect if rfb_militancy*rfb_strength* < 0.75*sa_militancy*sa_strength; rfb_sa_fight if (rfb_militancy*rfb_strength >= 0.75*sa_militancy*sa_strength andrfb_militancy*rfb_strength <= 1.25*sa_militancy*sa_strength)
+
+@rfb_protect
+on-arrival: sa_strength -= 20; rfb_strength += 25; strife += 1
+
+The RFB has successfully protected Altona, and the SA has retreated! Unfortunately, the police did not like our display of strength. Predictably, the bourgeois parties are more focused on our defense than the overtly confrontational Nazis.
+
+@rfb__failed_protect
+on-arrival:sa_strength += 80; rfb_strength -= 50; strife += 2; workers_kpd -= 3; unemployed_kpd -= 3
+
+When the march arrives in Altona, they are immediately confronted by an angry crowd of communists and socialists along with the RFB. Gunshots are heard, reportedly from rooftop snipers. In response, the SA engage the surrounding crowd and fire at the surrounding buildings. Dozens are killed, mostly civilians. The Nazis recruit off their dead martyrs. The failiure to protect what we considred to be a stronghold demoralizes the party and the RFB. The bourgeoisie, predictably, refuse to take action against the Nazis.
+
+rfb_sa_fight
+on-arrival: strife += 3; workers_kpd -= 2; unemployed_kpd -= 2; sa_strength += 30; rfb_strength += 30
+
+When the march arrives in Altona, they are immediately confronted by an angry crowd of communists and socialists along with the RFB. Gunshots are heard, reportedly from rooftop snipers. In response, the SA engage the surrounding crowd and fire at the surrounding buildings. Dozens are killed, mostly civilians. The RFB's prescene worsens the fighting until police finally break it up. The intense violence causes Hindenburg to lose faith in the Prussian government and many use it to justify a banning of the RFB. Of course the ones who started it, the Nazis, remain blameless.
