@@ -24,7 +24,7 @@ on-arrival: workers_kpd += 3*(1-dissent); workers_spd -= 3*(1-dissent); workers_
 Our factory cells agitate within their cell, leading people to join it instead of the SPD affiliated trade unions. [? if workers_spd > workers_kpd: The SPD controlled trade unions are still the dominant organization among workers, making our cells less effective. ?] [? if factory_cells >= 4: Our existing factory cells make creating additional cells much easier. ?]
 
 @more_street_cells
-on-arrival: workers_kpd += 2*(1-dissent); unemployed_kpd += 2*(1-dissent); old_middle_class_kpd += 1*(1-dissent); new_middle_class_kpd += 1*(1-dissent); street_cells += 1; rfb_strength += 5; workers_nsdap -= 2*(1-dissent) if street_cells <=4; unemployed_nsdap -= 2*(1-dissent) if street_cells <=4; old_middle_class_nsdap -= 2*(1-dissent) if street_cells <=4; new_middle_class_nsdap -= 2*(1-dissent) if street_cells <=4
+on-arrival: workers_kpd += 2*(1-dissent); unemployed_kpd += 2*(1-dissent); old_middle_kpd += 1*(1-dissent); new_middle_kpd += 1*(1-dissent); street_cells += 1; rfb_strength += 5; workers_nsdap -= 2*(1-dissent) if street_cells <=4; unemployed_nsdap -= 2*(1-dissent) if street_cells <=4; old_middle_class_nsdap -= 2*(1-dissent) if street_cells <=4; new_middle_nsdap -= 2*(1-dissent) if street_cells <=4
 
 Our street cells help distribute welfare and propaganda while also serving as a local defense force for rallies and demonstrations. [? if nsdap_r >= 10: We unfourtunately have to compete with the street cells of the NSDAP. ?] [? if street_cells >= 4: Our street cells have become a dominant force in some areas, making it very difficult for the NSDAP to expand there. ?]
 
@@ -34,6 +34,6 @@ on-arrival: rfb_strength += 10; rfb_militancy += 0.02; rfb_strength += 5 if stre
 Our cells focus on self defense, bolstering our paramilitary. [? if sa_strength >= 180: The growth of the SA has made this particularly important. ?]
 
 @cell_propaganda
-on-arrival: workers_kpd += 3*(1-dissent); unemployed_kpd += 3*(1-dissent); new_middle_class_kpd += 2*(1-dissent)
+on-arrival: workers_kpd += 3*(1-dissent); unemployed_kpd += 3*(1-dissent); new_middle_kpd += 2*(1-dissent)
 
 Our cells focus on spreading propaganda among their cells and within their area. 

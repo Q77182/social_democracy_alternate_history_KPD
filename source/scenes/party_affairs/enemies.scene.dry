@@ -45,6 +45,6 @@ on-arrival: enemies = "SPD"; left_opposition_strength += 5; left_opposition_diss
 Attacking the social fascists is popular among the center and left of our party, though some would rather focus on the actual fascists
 
 @bourgeois
-on-arrival: enemies = "bourgeois parties"; workers_z -= 3; coalition_dissent += 1
+on-arrival: enemies = "bourgeois parties"; workers_z -= 3; workers_ddp -= 3; new_middle_dvp -= 3; coalition_dissent += 1
 
-Our anti-bourgeois rhetoric is popular among the left, but may make it harder to build the coalitions that are necessary for government in the future.
+Our anti-bourgeois rhetoric is popular among expected, though some may see the far right as a more pressing issue.
