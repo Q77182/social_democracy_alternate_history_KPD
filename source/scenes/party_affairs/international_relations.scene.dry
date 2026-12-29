@@ -32,7 +32,7 @@ learning from the counterproductive levels of sectarianism that plagues the CPGB
 
 @oppose_third_period
 subtitle: -1 resources [? if year <=1928 and month <=9: - Maintaining the united front will allow a broarder defense. ?]
-choose-if: resources >= 1
+view-if: resources >= 1 and year <=1928 and month <=9
 unavailable-subtitle: Not enough resources.
 on-arrival: left_opposition_strength -= 5; radicalization += 1; spd_relation +=5; united_front_support += 1
 
@@ -44,9 +44,9 @@ Though capitalism has suffered recent crises, its collaspe is not terminal just 
 subtitle: -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: workers_nsdap -= 4*(1 - dissent)
+on-arrival: workers_nsdap -= 4*(1 - dissent); spd -= 1
 
-The Italian Communist Party can educate us on fascism in their own country aswell as helping us agitate among workers to drive them away from the nazis .
+The Italian Communist Party can educate us on fascism in their own country aswell as helping us in our anti-fascist propaganda.
 
 @soviet
 subtitle: -1 resources
@@ -62,7 +62,7 @@ choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: resources -= 1 ; spd_relation += 5*(1-dissent)
 
-By observing the moderate socialists, we can understand them better and possibly argue for cooperation in the Comintern if we beleive it to be reasonable. 
+By observing the revisionist and reformist socialists, we can better understand them. Whether that understanding is used for cooperation or opposition is up to us. 
 
 @independent
 on-arrival: comintern_influence -= 5; comintern_influence -= 2 if zetkin_advisor = 1; comintern_influence -= 2 if brandler_advisor = 1; comintern_influence -= 2 if thalheimer_advisor = 1; comintern_influence -= 2 if frolich_advisor = 1

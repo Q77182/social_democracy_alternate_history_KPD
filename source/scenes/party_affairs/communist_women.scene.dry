@@ -20,6 +20,8 @@ A Marxist party that excludes women is no Marxist party at all. Still, the fact 
 
 @female_organization
 on-arrival: resources -= 1; women_connection += 0.5;
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
 
 We increase funding to our women organizations and agitation.
 

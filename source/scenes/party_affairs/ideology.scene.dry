@@ -28,7 +28,7 @@ if (Q.ideology && Q.ideology != "left_opposition") {
 }
 !}
 go-to: changed if changed = 1
-on-departure: ideology = "left_opposition"; left_opposition_strength += 10; communist_coalition -= 1; left_dissent -= 5; spd_relation -= 5; nationalization_support += 1
+on-departure: ideology = "left_opposition"; left_opposition_strength += 10; communist_coalition -= 1; left_opposition_dissent -= 5; spd_relation -= 5; nationalization_support += 1
 
 A more radical path must be taken to spread the revolution not just to Germany, but to the rest of Europe.
 
@@ -63,7 +63,7 @@ if (Q.ideology && Q.ideology != "conciliator") {
 go-to: changed if changed = 1
 on-departure: ideology = "conciliators"; conciliator_strength += 10; democratization += 1; conciliators_dissent -= 5; spd_relation += 8
 
-Fascism is our most immediate threat, working with the SPD and maybe even the bourgeois parties is necessary.
+Fascism is our most immediate problem, working with the SPD is necessary until the threat is over.
 
 @changed
 on-arrival: left_opposition_dissent += 5; marxist_leninist_dissent += 5; right_opposition_dissent += 5; conciliator_dissent += 5
