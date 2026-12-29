@@ -4,11 +4,11 @@ is-card: true
 tags: govt_affairs, cabinet
 on-arrival: social_welfare_timer = 10; month_actions += 1
 view-if: kpd_in_government = 1 and chancellor_party == "SPD" and social_welfare_timer = 0
-card-image: img/portraits/JuchaczMarie.jpg
+card-image: img/portraits/MünzenbergWilhelm.jpg
 
 = Social Welfare Policy
 
-The social welfare program iincluding unemployment insurance, healthcare, and old-age care. While we are not in control of any ministries or the chancellorship, the SPD will likely be supportive of increasing welfare if we propose to do so.[? if black_thursday_seen = 1 and in_popular_front : Given the economic crisis, the Center is eager to cut welfare ?].
+The social welfare program including unemployment insurance, healthcare, and old-age care. While we are not in control of any ministries or the chancellorship, the SPD will likely be supportive of increasing welfare if we propose to do so. [? if black_thursday_seen = 1 and in_popular_front : Given the economic crisis, the Center is eager to cut welfare. ?]
 
 - @increase_spending_pre_depression: Increase spending on welfare.
 - @increase_spending_post_depression: Increase spending (welfare levels will remain about the same).
