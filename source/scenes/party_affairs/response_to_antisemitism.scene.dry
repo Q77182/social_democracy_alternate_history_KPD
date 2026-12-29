@@ -3,7 +3,7 @@ new-page: true
 is-card: true
 view-if: antifa_formed == 1 and nazi_urgency >= 3
 on-arrival: confronting_antisemitism += 1; month_actions += 1
-card-image: img/iron_front.png
+card-image: img/Antifalogo.jpg
 tags: party_affairs, antifascism
 max-visits: 1
 

@@ -3,7 +3,7 @@ new-page: true
 is-card: true
 view-if: antifa_formed == 1 and antifa_timer = 0
 on-arrival: antifa_timer = 7; month_actions += 1; rfb_militarization_cost = 2 if rfb_militancy > 0.1 else rfb_militarization_cost = 1; rfb_militarization_cost = 3 if rfb_militancy > 0.25
-card-image: img/iron_front.png
+card-image: img/Antifalogo.jpg
 frequency: 200
 tags: party_affairs, antifascism
 
