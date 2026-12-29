@@ -232,17 +232,17 @@ on-arrival: {!
 Q.z_support_braun = 0;
 // if Hindenburg support is greater than Hitler and Braun support, this should be much harder
 
-if ((Q.braun_votes >= Q.hindenburg_votes) || (.z_party_leader == "Joos")) {
+if ((Q.braun_votes >= Q.hindenburg_votes) || (Q.z_party_leader == "Joos")) {
     Q.z_support_braun = 1;
     }
     if (Q.hitler_support_hindenburg) {
         Q.hindenburg_to_braun_bonus += Q.other_normalized/2;
-    }
- else {
+
+} else {
     Q.z_support_braun = 0;
 }
 !}
-go-to: r2_z_failed if z_support_braun = 0 or ; r2_z_success if z_support_braun = 1
+go-to: r2_z_failed if z_support_braun = 0; r2_z_success if z_support_braun = 1
 max-visits: 1
 
 @r2_z_success
