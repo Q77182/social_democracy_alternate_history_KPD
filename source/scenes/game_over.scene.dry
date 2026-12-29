@@ -426,7 +426,7 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if game_achievement_stolperstein: **Stolperstein** - we lost, but history might memorialize us... ?]
 
-
+[? if game_achievement_fdj_ifa: **Freie Deutsche Jugend** - A-B-C, die beste Armee und! D-E-F, ein richtiger Treffer! G-H und I, für Demokratie und J das ist FDJ! ?]
 
 = Completed Achievements Overall
 
@@ -535,6 +535,8 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 
 [? if achievement_stolperstein: **Stolperstein** - we lost, but history might memorialize us... ?]
 
+[? if achievement_fdj_ifa: **Freie Deutsche Jugend** - A-B-C, die beste Armee und! D-E-F, ein richtiger Treffer! G-H und I, für Demokratie und J das ist FDJ! ?]
+
 
 = Incomplete Achievements
 
@@ -641,6 +643,8 @@ go-to: eg_menu if started == 1; root.start_menu_2 if started == 0
 [? if not achievement_arbeiter_von_wien : **Arbeiter von Wien** - SDAPÖ victory in Austria. ?]
 
 [? if not achievement_stolperstein: **Stolperstein** - we lost, but history might memorialize us... ?]
+
+[? if not achievement_fdj_ifa: **Freie Deutsche Jugend** - A-B-C, die beste Armee und! D-E-F, ein richtiger Treffer! G-H und I, für Demokratie und J das ist FDJ! ?]
 
 
 @end_game

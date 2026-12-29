@@ -23,7 +23,7 @@ view-if: rfb_militancy > 0.5
 on-arrival: rfb_militancy += 0.1; sa_strength += 40; rfb_strength -= 10; 
 max-visits: 1
 
-Our forces have taken some loses with some even quit. However, the remainder are toughened as a result. Our confrontations also provide ample recruiting material for the Nazi SA.
+Our forces have taken some loses while a few others quit. However, the remainder are toughened as a result. Our confrontations also provide ample recruiting material for the Nazi SA.
 
 @arm_rfb
 subtitle: -[+ rfb_militarization_cost +] resource
