@@ -482,7 +482,7 @@ Major sectinons of our party still oppose cooperation. They demand the appointme
 @thalmann_chancellor
 choose-if: president == "Braun" and spd_relation > 75
 unavailable-subtitle: [? if president != "Braun": President [+ president +] would never allow such a thing. ?] [? if spd_relation <= 75: The SPD is too reformist to tolorate such a thing ?] 
-on-arrival: chancellor = "Thälmann"; chancellor_party = "KPD"; spd_relation = 80; in_left_front = 1; spd_in_government = 1; kpd_in_government
+on-arrival: chancellor = "Thälmann"; chancellor_party = "KPD"; spd_relation = 80; in_left_front = 1; spd_in_government = 1; kpd_in_government = 1
 
 With great reluctance, President [+ president +] appoints [+ chancellor +] as chancellor.
 
