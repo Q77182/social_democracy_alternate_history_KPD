@@ -234,10 +234,11 @@ Q.z_support_braun = 0;
 
 if ((Q.braun_votes >= Q.hindenburg_votes) || (.z_party_leader == "Joos")) {
     Q.z_support_braun = 1;
+    }
     if (Q.hitler_support_hindenburg) {
         Q.hindenburg_to_braun_bonus += Q.other_normalized/2;
     }
-} else {
+ else {
     Q.z_support_braun = 0;
 }
 !}
