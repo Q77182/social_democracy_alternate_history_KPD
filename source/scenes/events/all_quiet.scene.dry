@@ -23,7 +23,7 @@ While the film is allowed, showings are marred by violence. Showings of the film
 
 
 @allow_protect
-choose-if: 0.1*(sh_militancy*sh_strength+sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength and 0.15*(sh_militancy*sh_strength+sa_militancy*sa_strength) => prussian_police_loyalty*prussian_police_strength
+choose-if: (0.1*(sh_militancy*sh_strength + sa_militancy*sa_strength) < prussian_police_loyalty*prussian_police_strength) and (0.15*(sh_militancy*sh_strength + sa_militancy*sa_strength) => prussian_police_loyalty*prussian_police_strength)
 unavailable-subtitle: The police are not willing to protect the film.
 on-arrival: nationalism -= 4; pro_republic += 4*(1-dissent); strife += 1
 
