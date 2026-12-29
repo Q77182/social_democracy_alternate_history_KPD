@@ -208,9 +208,6 @@ frequency: 1
 - @left_opposition: Add Left Oppositionists
 - @right_opposition: Add Right Oppositionists
 - @conciliator: Add Conciliators
-- @left: Add Leftists
-- @reformist: Add Reformists
-- @nonfactional: Add non-factional advisors
 - @rm_main: Remove advisors instead.
 - @remove_none: Stop changing advisors.
 
@@ -234,21 +231,6 @@ view-if: n_advisors < 3 and left_split_fixed = 0 and party_purged = 0
 view-if: n_advisors < 3 and left_split_fixed = 0
 
 - #conciliator_advisor
-
-@reformist
-view-if: n_advisors < 3
-
-- #reformist_advisor
-
-@left
-view-if: n_advisors < 3
-
-- #left_advisor
-
-@nonfactional
-view-if: n_advisors < 3
-
-- #nonfactional_advisor
 
 
 # marxist_leninist
