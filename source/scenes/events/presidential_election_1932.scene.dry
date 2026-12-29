@@ -65,7 +65,7 @@ if (in_weimar_coalition == 1 || in_grand_coalition == 1 || in_popular_front == 1
     Q.z_support_braun = 0;
 }
 !}
-go-to: z_failed if z_support_braun = 0 ; z_success if z_support_braun = 1; z_partial if z_support_braun = 2 and not historical_mode
+go-to: z_failed if z_support_braun = 0 ; z_success if z_support_braun = 1
 max-visits: 1
 
 The SPD remind the Center leaders of Hindenburg's anti-Catholicism, and try to convince them that Hindenburg's path will eventually lead to Hitler. They also remind the Center of the successes they've had as part of the Weimar coalition in Prussia and  support for the Center candidate Wilhelm Marx in the 1925 presidential election. We, for our part, shut up as to not alienate them.
