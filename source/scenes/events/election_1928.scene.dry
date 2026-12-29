@@ -332,7 +332,7 @@ There are some potential coalition arrangements.
 @popular_front_coalition
 title: A new "Popular Front" coalition?
 subtitle: SPD + KPD + Z + [+ ddp_name +] [? if sapd_formed: + SAPD ?]([+ popular_front_coalition +]%)
-unavailable-subtitle: SPD + KPD + Z + [+ ddp_name +] [? if sapd_formed: + SAPD ?]([+ popular_front_coalition +]%) - [? if ((spd_relation < 65 and united_front_maintained = 0) or (spd_relation < 45 and conciliator_strength > marxist_leninist_strength)): We do not have good enough relations with the SPD. ?][? if (united_front_maintained = 0 and year < 1930) : We will not work with the SPD. ?][? if spd_relation > 80: The Center Party considers the SPD too radical to work with. ?]
+unavailable-subtitle: SPD + KPD + Z + [+ ddp_name +] [? if sapd_formed: + SAPD ?]([+ popular_front_coalition +]%) - [? if ((spd_relation < 65 and united_front_maintained = 0) or (spd_relation < 45 and conciliator_strength > marxist_leninist_strength)): We do not have good enough relations with the SPD. ?][? if ( year < 1930) : We will not work with the SPD. ?]
 view-if: popular_front_coalition >= 50
 choose-if: ((spd_relation >= 65 and spd_relation <=80 and united_front_maintained = 0)) or (spd_relation >= 45 and conciliator_strength > marxist_leninist_strength) or (united_front_maintained = 1 and year >= 1930)
 
@@ -346,7 +346,7 @@ The far-right might attempt a coup, if such a coalition were formed.
 @popular_front_2
 view-if: z_party_leader != "Joos" or kpd_party_leader != "Conciliators"
 
-Somehow, both the Communists and Center are at the very least willing to entertain negotiations. Of course, KPD radicals and Center conservatives derail the negotiations almost immediately. The KPD demands leadership of the coalition for themselves and their chairman Ernst Thälmann, [? if spd_r > kpd_r : despite our higher vote share, ?]while the Center is offended by the prospect of helping Bolsheviks enter government. *Something* must be done to restore balance.
+Somehow, both the Communists and Center are at the very least willing to entertain negotiations. Of course, some of our own party and Center conservatives derail the negotiations almost immediately. We demand the chancellorship while the Center is offended by the prospect of helping us enter government. The SPD certainly has their work cut out for them.
 
 - @popular_front_resources
 - @popular_front_democracy
@@ -354,22 +354,24 @@ Somehow, both the Communists and Center are at the very least willing to enterta
 - @coalition_menu: This is impossible. Try another governing arrangement.
 
 @popular_front_resources
-title: Use our resources to smooth things over.
-unavailable-subtitle: Required: 4 resources
-subtitle: -4 resources
-choose-if: resources >= 4
-on-arrival: resources -= 4
+title: The SPD uses their resources to smooth things over.
+subtitle: +4 resources
+on-arrival: resources += 4; marxist_leninist_dissent += 10; left_opposition_dissent += 10
 go-to: popular_front_success
+
+While the donations are greatly appreciated, some are less enthused on accepting them from the SPD.
 
 @popular_front_democracy
-title: Convince the KPD to accept democracy.
-subtitle: [? if kpd_party_leader == "Conciliators" : The Conciliator leadership of the KPD at least claim to support the Popular Front. ?]
-unavailable-subtitle: Our relationship with the KPD is not high enough.
-choose-if: (kpd_relation >= 60 and communist_coalition >= 3) or kpd_party_leader == "Conciliators"
+title: Accept the coalition for now.
+subtitle: [? if kpd_party_leader == "Conciliators" : The Conciliator leadership is nominally in favor of the coalition. ?]
+unavailable-subtitle: Our relationship with the SPD is not high enough.
+choose-if: (spd_relation >= 60 and communist_coalition >= 3) or kpd_party_leader == "Conciliators" or united_front_maintained = 1
 go-to: popular_front_success
 
+Given the power of the Conciliators, they are able to bring the party to support the coalition.
+
 @popular_front_braun
-title: Use pressure from President Braun to force the parties to cooperate.
+title: The SPD uses pressure from President Braun to force us to cooperate.
 view-if: president == "Braun"
 go-to: popular_front_success
 
@@ -395,16 +397,16 @@ achievement: volksfront
 
 In response to the our's entrance into the government, the right-wing takes a "wait-and-see" approach for now. They expect that the Popular Front government will be unstable and incompetent, and will collapse of its own accord, discrediting the left and center and eventually enabling the destruction of the Weimar Republic. Our task is to prove them wrong.
 
-The KPD has taken an abstentionist position with regards to ministries. They claim to be participating as the "loyal opposition" within the Popular Front government, supporting us from the outside while also running their own propaganda campaigns to turn workers to their side. They seem to expect that the Popular Front would inevitably fail, and that our failure would benefit them.
+We have taken an abstentionist position with regards to ministries. Being the "loyal opposition" within the Popular Front government, we will both support the coalition while launching our own propaganda. The Popular Front will inevitably fail, as do most unstable coalitions do, and bring workers to realize the impotence of bourgeois governance in the face of crisis.
 
 
 
 @popular_front_civil_war
 on-arrival: kpd_relation = 80; reichswehr_loyalty += 0.25;
 
-In response to the KPD's entrance into the government, the right-wing immediately launches a coup attempt. Troops of the Stahlhelm and Nazi SA enter Berlin and immediately begin clashing with our supporters! Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop us from taking power.
+In response to the our entrance into the government, the right-wing immediately launches a coup attempt. Troops of the Stahlhelm and Nazi SA enter Berlin and immediately begin clashing with our supporters! Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop us from taking power.
 
-The Center manages to diffuse some of the hostility from the Reichswehr and the Stahlhelm, but fail to prevent the outbreak of fighting. We are forced to fight on the same side as the KPD, whether we want to or not.
+The Center manages to diffuse some of the hostility from the Reichswehr and the Stahlhelm, but fail to prevent the outbreak of fighting. Despite all our differences, we end up fighting with the SPD rather than against them.
 
 - @civil_war: A civil war, then.
 
@@ -451,9 +453,9 @@ Alternatively, Braun could use the emergency powers of the presidency. Article 4
 @left_coalition
 title: Is a United Left coalition possible?
 subtitle: SPD + KPD [? if sapd_formed: + SAPD ?] ([+ left_coalition +]%)
-unavailable-subtitle: SPD + KPD [? if sapd_formed: + SAPD ?] ([+ left_coalition +]%). [? if kpd_relation < 50 : We do not have adequate relations with the KPD. ?][? if communist_coalition < 3 : The Communists are too committed to their radical ways to partake in government. ?]
+unavailable-subtitle: SPD + KPD [? if sapd_formed: + SAPD ?] ([+ left_coalition +]%). [? if spd_relation < 50 : We do not have adequate relations with the SPD. ?][? if conciliator_strength > marxist_leninist_strength : Our less conciliatory factions dissaude the party from working with the SPD. ?]
 view-if: left_coalition >= 50
-choose-if: (kpd_relation >= 50 or (kpd_party_leader == "Conciliators" and kpd_relation >= 40)) and communist_coalition >= 3
+choose-if: (spd_relation >= 50 or (conciliator_strength > marxist_leninist_strength and spd_relation >= 40)) or united_front_maintained = 1
 
 There are enough votes for a SPD + KPD coalition government, if such a thing were actually possible.
 
@@ -470,7 +472,7 @@ A far left coalition is impossible.
 
 @left_coalition_possible
 
-The KPD is still very reluctant to join a coalition, despite grassroots friendliness between our memberships. The Stalinist leadership is vehemently against such a thing. They demand the appointment of Ernst Thälmann as chancellor in exchange for a coalition. [? if president == "Hindenburg" : There is no chance whatsoever that President Hindenburg would approve of the appointment of a die-hard communist as chancellor. ?] Alternatively, if our relations with them are good enough, we could convince them to support the appointment of one of our centrist or left-leaning members as chancellor.
+Major sectinons of our party still oppose cooperation. They demand the appointment of Ernst Thälmann as chancellor in exchange for a coalition. [? if president == "Hindenburg" : There is no chance whatsoever that President Hindenburg would approve of the appointment of a die-hard communist as chancellor. ?] Alternatively, if our relations with the SPD are good  and our party leadership cooperative enough, we could convince them to support the appointment of one of the SPD's centrist or left-leaning members as chancellor.
 
 - @thalmann_chancellor: Appoint Thälmann as chancellor.
 - @left_coalition_resources
@@ -478,31 +480,29 @@ The KPD is still very reluctant to join a coalition, despite grassroots friendli
 - @coalition_menu: Try a different governing arrangement.
 
 @thalmann_chancellor
-choose-if: president == "Braun" and reformist_strength + neorevisionist_strength < left_strength
-unavailable-subtitle: [? if president != "Braun": President [+ president +] would never allow such a thing. ?] [? if reformist_strength >= left_strength : Most in the parliamentary party would not support Thälmann as chancellor. ?]
-on-arrival: chancellor = "Thälmann"; chancellor_party = "KPD"; kpd_relation = 80; in_left_front = 1; spd_in_government = 1 
+choose-if: president == "Braun" and spd_relation > 75
+unavailable-subtitle: [? if president != "Braun": President [+ president +] would never allow such a thing. ?] [? if spd_relation <= 75: The SPD is too reformist to tolorate such a thing ?] 
+on-arrival: chancellor = "Thälmann"; chancellor_party = "KPD"; spd_relation = 80; in_left_front = 1; spd_in_government = 1; kpd_in_government
 
 With great reluctance, President [+ president +] appoints [+ chancellor +] as chancellor.
 
-Immediately, [+ chancellor +] goes to work building a "Soviet Germany": consolidating as much power as possible in the KPD, purging state institutions of anti-communists, and sending street fighters against the "enemies of the people".
+Immediately, [+ chancellor +] goes to work building a "Soviet Germany". Has our chance finally come?
 
-In response to [+ chancellor +] being appointed Chancellor, the right-wing forces launches almost immediately launch an attempted coup. Troops of the Stahlhelm and Nazi SA enter Berlin and immediately begin clashing with our supporters! Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop the KPD from taking power. We are forced to be on the same side as the KPD, whether we want to or not.
+In response to [+ chancellor +] being appointed Chancellor, the right-wing forces launches almost immediately launch an attempted coup. Troops of the Stahlhelm and Nazi SA enter Berlin and immediately begin clashing with our supporters! Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop us from taking power. Despite all our differences, we end up fighting with the SPD rather than against them.
 
 - @civil_war
 
 
 @left_coalition_resources
-title: Use our resources to smooth things over.
-unavailable-subtitle: Required: 3 resources
-subtitle: -3 resources
-choose-if: resources >= 3
-on-arrival: resources -= 3
+title: The SPD uses their resources to smooth things over.
+subtitle: +4 resources
+on-arrival: resources += 4; marxist_leninist_dissent += 10; left_opposition_dissent += 10
 go-to: left_coalition_success
 
 @left_coalition_relations
 title: Convince the KPD to accept democracy.
-unavailable-subtitle: Our relationships with the KPD are not good enough.
-choose-if: kpd_relation >= 60 or kpd_party_leader == "Conciliators"
+unavailable-subtitle: [? if kpd_relation <= 60: Our relationships with the SPD are not good enough. ?] [? if (conciliator_strength + right_opposition_strength) > (marxist_leninist_strength + left_opposition_strength): Our party doesn't accept participation in government, not without significant concessions. ?]
+choose-if: kpd_relation >= 60 or (conciliator_strength + right_opposition_strength) > (marxist_leninist_strength + left_opposition_strength)
 go-to: left_coalition_success
 
 
@@ -518,16 +518,16 @@ Somehow, surprisingly, the left coalition is successfully formed, without appoin
 @left_coalition_no_civil_war
 on-arrival: kpd_goals_seen = 0; foreign_minister_party = "SPD"; interior_minister_party = "SPD"; justice_minister_party = "SPD"; labor_minister_party = "SPD"; reichswehr_minister_party = "SPD"; economic_minister_party = "SPD"; finance_minister_party = "SPD"; agriculture_minister_party = "SPD"; reichswehr_loyalty -= 0.05
 
-In response to the KPD's entrance into the government, the right-wing takes a "wait-and-see" approach for now. They expect that our government will be unstable and incompetent, and will collapse of its own accord, discrediting the left and eventually enabling the destruction of the Weimar Republic. Our task is to prove them wrong.
+In response to the KPD's entrance into the government, the right-wing takes a "wait-and-see" approach for now. They expect that our government will be unstable and incompetent, and will collapse of its own accord, discrediting the left and eventually enabling the destruction of the Weimar Republic.
 
-The KPD has taken an abstentionist position with regards to ministries. They claim to be participating as the "loyal opposition" in the worker's government, supporting us from the outside while also running their own propaganda campaigns to turn workers to their side. They seem to expect that we would inevitably fail, and that our failure would benefit them. 
+We have taken an abstentionist position with regards to ministries. Being the "loyal opposition" within the Popular Front government, we will both support the coalition while launching our own propaganda. The Popular Front will inevitably fail, as do most unstable coalitions do, and bring workers to realize the impotence of bourgeois governance in the face of crisis.
 
-Whatever their reasoning is, the SPD has control over the ministries of government.
+The SPD has control over the ministries of government.
 
 @left_coalition_civil_war
 on-arrival: reichswehr_loyalty += 0.1
 
-In response to the KPD's entrance into the government, the right-wing immediately launches a coup attempt. Troops of the Stahlhelm and Nazi SA enter Berlin and begin clashing with our supporters. Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop us from taking power.
+In response to the our entrance into the government, the right-wing immediately launches a coup attempt. Troops of the Stahlhelm and Nazi SA enter Berlin and begin clashing with our supporters. Reactionary officers within the Reichswehr have taken their troops out of the barracks and joined them with the Stahlhelm to stop us from taking power.
 
 - @civil_war: A civil war, then.
 
