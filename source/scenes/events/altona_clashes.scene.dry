@@ -46,7 +46,7 @@ When the march arrives in Altona, they are immediately confronted by an angry cr
 @rfb_involved
 subtitle: This may escalate the potential conflict, be careful.
 view-if: rfb_banned = 0
-go-to: rfb_protect if rfb_militancy*rfb_strength* > 1.25*sa_militancy*sa_strength; rfb__failed_protect if rfb_militancy*rfb_strength < 0.75*sa_militancy*sa_strength; rfb_sa_fight if (rfb_militancy*rfb_strength >= 0.75*sa_militancy*sa_strength and rfb_militancy*rfb_strength <= 1.25*sa_militancy*sa_strength)
+go-to: rfb_protect if rfb_militancy*rfb_strength > 1.25*sa_militancy*sa_strength; rfb__failed_protect if rfb_militancy*rfb_strength < 0.75*sa_militancy*sa_strength; rfb_sa_fight if (rfb_militancy*rfb_strength >= 0.75*sa_militancy*sa_strength and rfb_militancy*rfb_strength <= 1.25*sa_militancy*sa_strength)
 
 @rfb_protect
 on-arrival: sa_strength -= 20; rfb_strength += 25; strife += 1
