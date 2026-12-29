@@ -28,6 +28,6 @@ With our support, the Conciliators have won the leadership contest! The new lead
 
 @conciliator_fail
 title: Thälmann retains his leadership position.
-on-arrival: expel_thalmann = 0; party_purged = 1; n_advisors -= 1 if zetkin_advisor == 1; zetkin_advisor = 0; n_advisors -= 1 if brandler_advisor == 1; brandler_advisor = 0; n_advisors -= 1 if thalheimer_advisor == 1; thalheimer_advisor = 0; n_advisors -= 1 if frolich_advisor == 1; frolich_advisor = 0; n_advisors -= 1 if meyer_advisor == 1; meyer_advisor = 0; n_advisors -= 1 if eberlein_advisor == 1; eberlein_advisor = 0; n_advisors -= 1 if ewert_advisor == 1; ewert_advisor = 0
+on-arrival: expel_thalmann = 0; party_purged = 1; n_advisors -= 1 if zetkin_advisor == 1; zetkin_advisor = 0; n_advisors -= 1 if brandler_advisor == 1; brandler_advisor = 0; n_advisors -= 1 if thalheimer_advisor == 1; thalheimer_advisor = 0; n_advisors -= 1 if frolich_advisor == 1; frolich_advisor = 0; n_advisors -= 1 if meyer_advisor == 1; meyer_advisor = 0; n_advisors -= 1 if eberlein_advisor == 1; eberlein_advisor = 0; n_advisors -= 1 if ewert_advisor == 1; ewert_advisor = 0; left_opposition_dissent = 0; marxist_leninist_dissent = 0; conciliator_dissent = 0; right_opposition_dissent = 0
 
 The Comintern and our party leaders let Thälmann keep his leadership position. He quickly moves to consolidate absolute leadership, expelling or exiling his opponents.

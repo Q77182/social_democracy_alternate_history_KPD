@@ -18,7 +18,7 @@ However, the Allies, especially France, are likely to object. This agreement wou
 - @outcome: Will it be formed?
 
 @outcome
-go-to: austria_union if nsdap_r + dnvp_r <= 25; austria_union_fail if nsdap_r + dnvp_r <= 25
+go-to: austria_union if nsdap_r + dnvp_r <= 25; austria_union_fail if nsdap_r + dnvp_r > 25
 
 
 @austria_union

@@ -1168,7 +1168,7 @@ We are seen as responsible for the failure to form a government, and many of our
 
 @ministries
 
-We can pick from any number of ministries. Controlling a ministry allows us to directly effect policy in that area. [? if in_left_front : Any ministry that we do not take will be given to the KPD. ?] [? if in_left_front and reichswehr_minister_party == "KPD" : If the KPD controls the Reichswehr Ministry, the army will most likely revolt. ?]
+Though we aren't taking any ministries ourselves, our abstentionism allows us to influence the ministry the SPD chooses.
 
 - #mins_1928
 - #drop_mins_1928

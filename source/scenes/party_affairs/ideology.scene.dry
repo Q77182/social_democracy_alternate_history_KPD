@@ -61,7 +61,7 @@ if (Q.ideology && Q.ideology != "conciliator") {
 }
 !}
 go-to: changed if changed = 1
-on-departure: ideology = "conciliators"; conciliator_strength += 10; democratization += 1; conciliators_dissent -= 5; spd_relation += 8
+on-departure: ideology = "conciliator"; conciliator_strength += 10; democratization += 1; conciliators_dissent -= 5; spd_relation += 8
 
 Fascism is our most immediate problem, working with the SPD is necessary until the threat is over.
 

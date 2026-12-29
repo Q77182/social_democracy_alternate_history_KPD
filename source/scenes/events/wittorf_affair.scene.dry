@@ -37,6 +37,6 @@ Upon closer inspection, it is discovered that Wittorf could not have embezzled t
 title: The press... hasn't published anything?
 view-if: spd_relation >=30
 choose-if: resources >= 1 
-on-arrival: wittorf_secret = 1; n_advisors -= 1 if thalmann_advisor = 1; thalmann_advisor = 0;
+on-arrival: wittorf_secret = 1; n_advisors -= 1 if thalmann_advisor = 1; thalmann_advisor = 0; expel_thalmann = 1
 
 For whatever reason, the SPD and Leninbund have not published anything about the scandal. This leaves the conflict as a purely internal matter, away from the eyes of workers.
