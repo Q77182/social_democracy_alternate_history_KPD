@@ -130,7 +130,7 @@ Q.hindenburg_enabled = 0;
 
 
 // Does the KPD lead in Prussia?
-Q.kpd_prussia = 1;
+Q.kpd_prussia = 0;
 // Options: spd, z, dnvp, papen, nsdap
 Q.prussian_government = "SPD";
 
