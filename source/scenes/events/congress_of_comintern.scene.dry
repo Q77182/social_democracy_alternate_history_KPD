@@ -1,5 +1,5 @@
 title: 6th World International Congress of the Comintern
-audio: shuffle music/Kominternlied.mp3
+audio: clear music/Kominternlied.mp3
 subtitle: Maintain the united front?
 tags: event, govt_affairs
 is-card: true
@@ -18,11 +18,12 @@ The major debate during this meeting is the matter of the united front. Many bel
 @maintain_united_front
 on-arrival: left_opposition_dissent += 10; marxist_leninist_dissent += 10; conciliators_strength += 10; right_opposition_strength -= 10; spd_relation +=10; united_front_maintained =1
 choose-if: united_front_support >=3 
+audio: shuffle music/1928_1930/Bruder_Zur_Sonne_Zur_Freiheit.mp3 music/1928_1930/Matrosen_von_Kronstadt.mp3 music/1928_1930/Zeit_Marsch_Sang_der_Gesänge.mp3 music/1928_1930/Das_Lied_vom_Kompromiß.mp3 music/1928_1930/Roter_Wedding.mp3 music/1928_1930/Auf_auf_zum_Kampf.mp3 music/1928_1930/Dem_Morgenrot_entgegen.mp3
 unavailable-subtitle: The united front currently lacks support.
 
 Through our influence, the united front is retained. Many are opposed to this, but the decision is final.
 
 @third_period_thesis
 on-arrival: spd_relation -= 10; united_front_maintained =0; conciliators_strength -= 10; right_opposition_strength -= 10
-
+audio: shuffle music/1928_1930/Bruder_Zur_Sonne_Zur_Freiheit.mp3 music/1928_1930/Matrosen_von_Kronstadt.mp3 music/1928_1930/Zeit_Marsch_Sang_der_Gesänge.mp3 music/1928_1930/Das_Lied_vom_Kompromiß.mp3 music/1928_1930/Roter_Wedding.mp3 music/1928_1930/Auf_auf_zum_Kampf.mp3 music/1928_1930/Dem_Morgenrot_entgegen.mp3
 Capitalism's collaspe is imminent, the Third Period thesis will be adopted. Any further cooperation with the SPD will be criticised by our party and the Comintern, if not entirely rejected.

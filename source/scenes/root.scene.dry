@@ -11,7 +11,7 @@ go-to: start_menu_2
 @start_menu_2
 
 - @start: Start game
-- @modinfo: Mod Info (help)
+- @modinfo: Mod Info (WHO KNOWS)
 - @election_simulation: Election simulation
 - @credits: Credits
 - @game_over.achievements
@@ -648,7 +648,7 @@ this.state.disableSaves = true;
 go-to: 1928_main
 
 @1928_main
-audio: shuffle music/1928_1930/Das_Banner_von_Marx_und_Lenin.mp3 music/1928_1930/Lied_der_KPDML.mp3 music/1928_1930/Bruder_Zur_Sonne_Zur_Freiheit.mp3 music/1928_1930/Matrosen_von_Kronstadt.mp3 music/1928_1930/Zeit_Marsch_Sang_der_Gesänge.mp3 music/1928_1930/Rosen_auf_den_Weg_gestreut.mp3 music/1928_1930/Das_Lied_vom_Kompromiß.mp3
+audio: shuffle music/1928_1930/Bruder_Zur_Sonne_Zur_Freiheit.mp3 music/1928_1930/Matrosen_von_Kronstadt.mp3 music/1928_1930/Zeit_Marsch_Sang_der_Gesänge.mp3 music/1928_1930/Das_Lied_vom_Kompromiß.mp3 music/1928_1930/Roter_Wedding.mp3 music/1928_1930/Auf_auf_zum_Kampf.mp3 music/1928_1930/Dem_Morgenrot_entgegen.mp3
 new-page: true
 go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 
